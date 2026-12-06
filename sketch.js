@@ -83,7 +83,7 @@ let buttRandom;
 
 
 async function setup() {
-  createCanvas(1320, 1080);
+  createCanvas(1420, 1080);
 
 
 [
@@ -229,7 +229,6 @@ gems = [normGem, desiGem, flowGem, beyGem, dragGem];
 
 gemBs = [normGemB, desiGemB, null, beyGemB, dragGemB];
 
-// Popup order matches the character arrays
 popups = [
   popupNorm,
   popupDesi,
@@ -242,7 +241,6 @@ buttClick = await loadSound('buttClick.mp3');
 }
 
 
-// Check whether all character traits match
 function getCurrentPopup() {
 
   if (
@@ -262,9 +260,8 @@ function draw() {
 
   background(255, 248, 252);
 
-  // Shift everything left by 400 pixels
-  push();
-  translate(-400, 0);
+ push();
+translate(-300, 0);
 
   image(backHairs[currentBackHair], 0, 0, 1920, 1080);
 
@@ -360,7 +357,7 @@ function mousePressed() {
 
   let buttonClicked = false;
 
-  // Convert cropped canvas mouse position to original coordinates
+
   let clickX = mouseX + 400;
 
   let distHairButt = dist(clickX, mouseY, 1575, 100);
