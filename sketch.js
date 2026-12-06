@@ -85,159 +85,158 @@ let buttRandom;
 async function setup() {
   createCanvas(1420, 1080);
 
+  [
+    // muggy
+    normMug,
+    flowMug,
+    beyMug,
+    desiMug,
+    dragMug,
 
-[
-  // muggy
-  normMug,
-  flowMug,
-  beyMug,
-  desiMug,
-  dragMug,
+    // fit
+    normFit,
+    flowFit,
+    beyFit,
+    desiFit,
+    dragFit,
 
-  // fit
-  normFit,
-  flowFit,
-  beyFit,
-  desiFit,
-  dragFit,
+    // BackHair
+    normBackHair,
+    flowBackHair,
+    beyBackHair,
+    desiBackHair,
+    dragBackHair,
 
-  // BackHair
-  normBackHair,
-  flowBackHair,
-  beyBackHair,
-  desiBackHair,
-  dragBackHair,
+    // FrontHair
+    normFrontHair,
+    flowFrontHair,
+    beyFrontHair,
+    desiFrontHair,
+    dragFrontHair,
 
-  // FrontHair
-  normFrontHair,
-  flowFrontHair,
-  beyFrontHair,
-  desiFrontHair,
-  dragFrontHair,
+    // jewelry or gem
+    normGem,
+    flowGem,
+    beyGem,
+    desiGem,
+    dragGem,
 
-  // jewelry or gem
-  normGem,
-  flowGem,
-  beyGem,
-  desiGem,
-  dragGem,
+    // extra linked images
+    normGemB,
+    desiGemB,
+    beyGemB,
+    dragGemB,
+    dragBrows,
 
-  // extra linked images
-  normGemB,
-  desiGemB,
-  beyGemB,
-  dragGemB,
-  dragBrows,
+    // eyes
+    eyeIris,
+    eyeShine,
+    eyeWhite,
 
-  // eyes
-  eyeIris,
-  eyeShine,
-  eyeWhite,
+    // buttons
+    buttHair,
+    buttMug,
+    buttGem,
+    buttFit,
+    buttReset,
+    buttRandom,
 
-  // buttons
-  buttHair,
-  buttMug,
-  buttGem,
-  buttFit,
-  buttReset,
-  buttRandom,
+    // popups
+    popupBasic,
+    popupNorm,
+    popupDesi,
+    popupFlow,
+    popupBey,
+    popupDrag,
 
-  // popups
-  popupBasic,
-  popupNorm,
-  popupDesi,
-  popupFlow,
-  popupBey,
-  popupDrag,
+  ] = await Promise.all([
+    loadImage('norm_mug.png'),
+    loadImage('flow_mug.png'),
+    loadImage('bey_mug.png'),
+    loadImage('desi_mug.png'),
+    loadImage('drag_mug.png'),
 
-] = await Promise.all([
-  loadImage('norm_mug.png'),
-  loadImage('flow_mug.png'),
-  loadImage('bey_mug.png'),
-  loadImage('desi_mug.png'),
-  loadImage('drag_mug.png'),
+    loadImage('norm_fit.png'),
+    loadImage('flow_fit.png'),
+    loadImage('bey_fit.png'),
+    loadImage('desi_fit.png'),
+    loadImage('drag_fit.png'),
 
-  loadImage('norm_fit.png'),
-  loadImage('flow_fit.png'),
-  loadImage('bey_fit.png'),
-  loadImage('desi_fit.png'),
-  loadImage('drag_fit.png'),
+    loadImage('norm_backHair.png'),
+    loadImage('flow_backHair.png'),
+    loadImage('bey_backHair.png'),
+    loadImage('desi_backHair.png'),
+    loadImage('drag_backHair.png'),
 
-  loadImage('norm_backHair.png'),
-  loadImage('flow_backHair.png'),
-  loadImage('bey_backHair.png'),
-  loadImage('desi_backHair.png'),
-  loadImage('drag_backHair.png'),
+    loadImage('norm_frontHair.png'),
+    loadImage('flow_frontHair.png'),
+    loadImage('bey_frontHair.png'),
+    loadImage('desi_frontHair.png'),
+    loadImage('drag_frontHair.png'),
 
-  loadImage('norm_frontHair.png'),
-  loadImage('flow_frontHair.png'),
-  loadImage('bey_frontHair.png'),
-  loadImage('desi_frontHair.png'),
-  loadImage('drag_frontHair.png'),
+    loadImage('norm_gem.png'),
+    loadImage('flow_gem.png'),
+    loadImage('bey_gem.png'),
+    loadImage('desi_gem.png'),
+    loadImage('drag_gem.png'),
 
-  loadImage('norm_gem.png'),
-  loadImage('flow_gem.png'),
-  loadImage('bey_gem.png'),
-  loadImage('desi_gem.png'),
-  loadImage('drag_gem.png'),
+    loadImage('norm_gemB.png'),
+    loadImage('desi_gemB.png'),
+    loadImage('bey_gemB.png'),
+    loadImage('drag_gemB.png'),
+    loadImage('drag_brows.png'),
 
-  loadImage('norm_gemB.png'),
-  loadImage('desi_gemB.png'),
-  loadImage('bey_gemB.png'),
-  loadImage('drag_gemB.png'),
-  loadImage('drag_brows.png'),
+    loadImage('eye_iris.png'),
+    loadImage('eye_shine.png'),
+    loadImage('eye_white.png'),
 
-  loadImage('eye_iris.png'),
-  loadImage('eye_shine.png'),
-  loadImage('eye_white.png'),
+    loadImage('butt_hair.png'),
+    loadImage('butt_mug.png'),
+    loadImage('butt_gem.png'),
+    loadImage('butt_fit.png'),
+    loadImage('butt_reset.png'),
+    loadImage('butt_random.png'),
 
-  loadImage('butt_hair.png'),
-  loadImage('butt_mug.png'),
-  loadImage('butt_gem.png'),
-  loadImage('butt_fit.png'),
-  loadImage('butt_reset.png'),
-  loadImage('butt_random.png'),
+    loadImage('popup_basic.png'),
+    loadImage('popup_norm.png'),
+    loadImage('popup_desi.png'),
+    loadImage('popup_flow.png'),
+    loadImage('popup_bey.png'),
+    loadImage('popup_drag.png'),
+  ]);
 
-  loadImage('popup_basic.png'),
-  loadImage('popup_norm.png'),
-  loadImage('popup_desi.png'),
-  loadImage('popup_flow.png'),
-  loadImage('popup_bey.png'),
-  loadImage('popup_drag.png'),
-]);
+  mugs = [normMug, desiMug, flowMug, beyMug, dragMug];
+  fits = [normFit, desiFit, flowFit, beyFit, dragFit];
 
-mugs = [normMug, desiMug, flowMug, beyMug, dragMug];
-fits = [normFit, desiFit, flowFit, beyFit, dragFit];
+  backHairs = [
+    normBackHair,
+    desiBackHair,
+    flowBackHair,
+    beyBackHair,
+    dragBackHair
+  ];
 
-backHairs = [
-  normBackHair,
-  desiBackHair,
-  flowBackHair,
-  beyBackHair,
-  dragBackHair
-];
+  frontHairs = [
+    normFrontHair,
+    desiFrontHair,
+    flowFrontHair,
+    beyFrontHair,
+    dragFrontHair
+  ];
 
-frontHairs = [
-  normFrontHair,
-  desiFrontHair,
-  flowFrontHair,
-  beyFrontHair,
-  dragFrontHair
-];
+  gems = [normGem, desiGem, flowGem, beyGem, dragGem];
 
-gems = [normGem, desiGem, flowGem, beyGem, dragGem];
+  gemBs = [normGemB, desiGemB, null, beyGemB, dragGemB];
 
-gemBs = [normGemB, desiGemB, null, beyGemB, dragGemB];
+  popups = [
+    popupNorm,
+    popupDesi,
+    popupFlow,
+    popupBey,
+    popupDrag
+  ];
 
-popups = [
-  popupNorm,
-  popupDesi,
-  popupFlow,
-  popupBey,
-  popupDrag
-];
-
-buttClick = await loadSound('buttClick.mp3');
+  buttClick = await loadSound('buttClick.mp3');
 }
 
 
@@ -260,8 +259,8 @@ function draw() {
 
   background(255, 248, 252);
 
- push();
-translate(-300, 0);
+  push();
+  translate(-300, 0);
 
   image(backHairs[currentBackHair], 0, 0, 1920, 1080);
 
@@ -269,7 +268,7 @@ translate(-300, 0);
   image(eyeIris, irisX, irisY, 1920, 1080);
 
   irisX = constrain(
-    (mouseX + 400 - 960) * irisSpeed,
+    (mouseX + 300 - 960) * irisSpeed,
     -irisLimit,
     irisLimit
   );
@@ -299,7 +298,7 @@ translate(-300, 0);
   }
 
   // butt hair
-  if (mouseX + 400 > 1505 && mouseX + 400 < 1655 &&
+  if (mouseX + 300 > 1505 && mouseX + 300 < 1655 &&
       mouseY > 25 && mouseY < 175) {
     image(buttHair, 1492.5, 12.5, 175, 175);
   } else {
@@ -307,7 +306,7 @@ translate(-300, 0);
   }
 
   // butt mug
-  if (mouseX + 400 > 1505 && mouseX + 400 < 1655 &&
+  if (mouseX + 300 > 1505 && mouseX + 300 < 1655 &&
       mouseY > 200 && mouseY < 350) {
     image(buttMug, 1492.5, 187.5, 175, 175);
   } else {
@@ -315,7 +314,7 @@ translate(-300, 0);
   }
 
   // butt gem
-  if (mouseX + 400 > 1505 && mouseX + 400 < 1655 &&
+  if (mouseX + 300 > 1505 && mouseX + 300 < 1655 &&
       mouseY > 375 && mouseY < 525) {
     image(buttGem, 1492.5, 362.5, 175, 175);
   } else {
@@ -323,7 +322,7 @@ translate(-300, 0);
   }
 
   // butt fit
-  if (mouseX + 400 > 1505 && mouseX + 400 < 1655 &&
+  if (mouseX + 300 > 1505 && mouseX + 300 < 1655 &&
       mouseY > 550 && mouseY < 700) {
     image(buttFit, 1492.5, 537.5, 175, 175);
   } else {
@@ -331,7 +330,7 @@ translate(-300, 0);
   }
 
   // butt reset
-  if (mouseX + 400 > 1505 && mouseX + 400 < 1655 &&
+  if (mouseX + 300 > 1505 && mouseX + 300 < 1655 &&
       mouseY > 725 && mouseY < 875) {
     image(buttReset, 1492.5, 712.5, 175, 175);
   } else {
@@ -339,7 +338,7 @@ translate(-300, 0);
   }
 
   // butt random
-  if (mouseX + 400 > 1505 && mouseX + 400 < 1655 &&
+  if (mouseX + 300 > 1505 && mouseX + 300 < 1655 &&
       mouseY > 900 && mouseY < 1050) {
     image(buttRandom, 1492.5, 887.5, 175, 175);
   } else {
@@ -347,7 +346,7 @@ translate(-300, 0);
   }
 
   pop();
- 
+
   let currentPopup = getCurrentPopup();
   image(currentPopup, 0, 0, 1320, 1080);
 }
@@ -357,8 +356,7 @@ function mousePressed() {
 
   let buttonClicked = false;
 
-
-  let clickX = mouseX + 400;
+  let clickX = mouseX + 300;
 
   let distHairButt = dist(clickX, mouseY, 1575, 100);
 
