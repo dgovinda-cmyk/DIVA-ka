@@ -83,7 +83,7 @@ let buttRandom;
 
 
 async function setup() {
-  createCanvas(1420, 1080);
+  createCanvas(1500, 1080);
 
   [
     // muggy
@@ -260,7 +260,7 @@ function draw() {
   background(255, 248, 252);
 
   push();
-  translate(-300, 0);
+  translate(-225, 0);
 
   image(backHairs[currentBackHair], 0, 0, 1920, 1080);
 
